@@ -1,0 +1,31 @@
+components:
+- name: text_help
+  properties: {role: f-muted, text: 'Clone an app from your Anvil account over SSH git. The app ID is the last part of the editor URL, e.g. anvil.works/build/apps/LFTF5HDGDVHN2JAF.'}
+  type: Label
+- name: app_id_label
+  properties: {role: f-field-label, spacing_above: medium, text: Anvil app ID}
+  type: Label
+- event_bindings: {change: app_id_change}
+  name: app_id_box
+  properties:
+    placeholder: LFTF5HDGDVHN2JAF
+    role: [f-input, f-mono]
+  type: TextBox
+- name: name_label
+  properties: {digits: null, hyphens: null, role: f-field-label, text: App name (directory and service name — letters, underscores): null}
+  type: Label
+- name: name_box
+  properties: {placeholder: MyApp, role: f-input}
+  type: TextBox
+- name: ssh_key_label
+  properties: {role: f-field-label, text: SSH private key override (optional — leave blank to use the global key)}
+  type: Label
+- name: ssh_key_area
+  properties:
+    height: 120
+    role: [f-input, f-mono]
+  type: TextArea
+container:
+  properties: {}
+  type: ColumnPanel
+is_package: true

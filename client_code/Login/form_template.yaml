@@ -1,0 +1,29 @@
+components:
+- components:
+  - name: heading_title
+    properties: {align: center, icon: 'fa:wrench', role: f-h1, text: Forge}
+    type: Label
+  - name: text_subtitle
+    properties: {align: center, role: f-muted, text: Self-hosted Anvil app management}
+    type: Label
+  - event_bindings: {pressed_enter: login_click}
+    name: secret_box
+    properties: {hide_text: true, placeholder: Admin secret, role: f-input, spacing_above: large}
+    type: TextBox
+  - event_bindings: {click: login_click}
+    name: login_button
+    properties: {align: full, role: f-btn-primary, text: Log in}
+    type: Button
+  - name: error_text
+    properties: {align: center, role: f-danger-text, text: '', visible: false}
+    type: Label
+  - name: hint_text
+    properties: {align: center, role: f-small, spacing_above: large, text: 'The admin secret is printed to the journal on startup. SSH in and check journalctl, or read forge-config/admin_secret.txt.'}
+    type: Label
+  name: card_panel
+  properties: {role: f-login-card}
+  type: ColumnPanel
+container:
+  properties: {}
+  type: ColumnPanel
+is_package: true

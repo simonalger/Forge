@@ -1,0 +1,23 @@
+components:
+- components:
+  - event_bindings: {click: refresh_click}
+    name: refresh_button
+    properties: {icon: 'fa:refresh', role: f-btn-text, text: Refresh now}
+    type: Button
+  - name: auto_text
+    properties: {role: f-muted, text: Auto-refreshing every 5 seconds — newest entries at the bottom}
+    type: Label
+  name: controls_panel
+  properties: {spacing: medium}
+  type: FlowPanel
+- name: log_area
+  properties: {height: 480, role: f-log, spacing_above: small}
+  type: TextArea
+- event_bindings: {tick: refresh_timer_tick}
+  name: refresh_timer
+  properties: {interval: 5}
+  type: Timer
+container:
+  properties: {}
+  type: ColumnPanel
+is_package: true

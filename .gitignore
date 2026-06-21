@@ -1,0 +1,8 @@
+*.pyc
+*.pyo
+__pycache__
+.anvil-data
+/.anvil/
+/anvil-docs/
+/forge-config/
+/.anvil_editor.yaml

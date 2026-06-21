@@ -1,0 +1,174 @@
+components:
+- name: heading_page
+  properties: {role: f-h1, text: Settings}
+  type: Label
+- components:
+  - name: heading_general
+    properties: {role: f-h2, text: General}
+    type: Label
+  - name: admin_email_label
+    properties: {role: f-field-label, text: Admin email (for certbot SSL registration)}
+    type: Label
+  - name: admin_email_box
+    properties: {role: f-input}
+    type: TextBox
+  - name: anvil_email_label
+    properties: {role: f-field-label, text: Anvil account email (for git clone URLs)}
+    type: Label
+  - name: anvil_email_box
+    properties: {role: f-input}
+    type: TextBox
+  - name: apps_dir_label
+    properties: {role: f-field-label, text: 'Apps directory — where cloned apps live (default: the directory containing Forge)'}
+    type: Label
+  - name: apps_dir_box
+    properties: {role: f-input}
+    type: TextBox
+  - name: server_cmd_label
+    properties: {role: f-field-label, text: 'anvil-app-server command used in generated systemd units, e.g. /home/ubuntu/env/bin/anvil-app-server'}
+    type: Label
+  - name: server_cmd_box
+    properties:
+      role: [f-input, f-mono]
+    type: TextBox
+  - event_bindings: {click: save_general_click}
+    name: save_general_button
+    properties: {role: f-btn-primary, text: Save general settings}
+    type: Button
+  name: card_general
+  properties: {role: f-card}
+  type: ColumnPanel
+- components:
+  - name: heading_ssh
+    properties: {role: f-h2, text: SSH key}
+    type: Label
+  - name: ssh_help_text
+    properties: {role: f-muted, text: Paste a private key with access to your Anvil account. Add the public key below at anvil.works → My Account → SSH Keys.}
+    type: Label
+  - name: ssh_key_label
+    properties: {role: f-field-label, spacing_above: medium, text: Global SSH private key (leave blank to keep the current one)}
+    type: Label
+  - name: ssh_key_area
+    properties:
+      height: 120
+      role: [f-input, f-mono]
+    type: TextArea
+  - event_bindings: {click: save_ssh_click}
+    name: save_ssh_button
+    properties: {role: f-btn-primary, text: Save SSH key}
+    type: Button
+  - name: public_key_label
+    properties: {role: f-field-label, spacing_above: medium, text: Corresponding public key}
+    type: Label
+  - name: public_key_area
+    properties:
+      height: 80
+      placeholder: The public key will appear here once a private key is saved
+      role: [f-input, f-mono]
+    type: TextArea
+  name: card_ssh
+  properties: {role: f-card}
+  type: ColumnPanel
+- components:
+  - name: heading_smtp
+    properties: {role: f-h2, text: Email (SMTP relay)}
+    type: Label
+  - name: smtp_host_label
+    properties: {role: f-field-label, text: SMTP host}
+    type: Label
+  - name: smtp_host_box
+    properties: {role: f-input}
+    type: TextBox
+  - name: smtp_port_label
+    properties: {role: f-field-label, text: SMTP port}
+    type: Label
+  - name: smtp_port_box
+    properties: {role: f-input, text: '587'}
+    type: TextBox
+  - name: smtp_user_label
+    properties: {role: f-field-label, text: Username}
+    type: Label
+  - name: smtp_user_box
+    properties: {role: f-input}
+    type: TextBox
+  - name: smtp_password_label
+    properties: {role: f-field-label, text: Password (leave blank to keep the current one)}
+    type: Label
+  - name: smtp_password_box
+    properties: {hide_text: true, role: f-input}
+    type: TextBox
+  - name: smtp_from_label
+    properties: {role: f-field-label, text: Default "from" address}
+    type: Label
+  - name: smtp_from_box
+    properties: {role: f-input}
+    type: TextBox
+  - name: tls_check
+    properties: {checked: true, text: Use TLS}
+    type: CheckBox
+  - components:
+    - event_bindings: {click: save_smtp_click}
+      name: save_smtp_button
+      properties: {role: f-btn-primary, text: Save SMTP settings}
+      type: Button
+    - event_bindings: {click: test_email_click}
+      name: test_email_button
+      properties: {icon: 'fa:paper-plane', role: f-btn-tonal, text: Send test email}
+      type: Button
+    name: smtp_buttons_panel
+    properties: {spacing: small, spacing_above: small}
+    type: FlowPanel
+  name: card_smtp
+  properties: {role: f-card}
+  type: ColumnPanel
+- components:
+  - name: heading_uplink
+    properties: {role: f-h2, text: Forge Uplink}
+    type: Label
+  - name: uplink_help_text
+    properties: {role: f-muted, text: Managed apps connect to Forge with this key to call forge_send_email. Copy it into their App Secrets as forge_uplink_key.}
+    type: Label
+  - name: uplink_key_label
+    properties: {role: f-field-label, spacing_above: medium, text: Forge uplink key}
+    type: Label
+  - name: uplink_key_box
+    properties:
+      enabled: false
+      role: [f-input, f-mono]
+    type: TextBox
+  - components:
+    - event_bindings: {click: copy_uplink_click}
+      name: copy_uplink_button
+      properties: {icon: 'fa:clipboard', role: f-btn-tonal, text: Copy}
+      type: Button
+    - event_bindings: {click: regen_uplink_click}
+      name: regen_uplink_button
+      properties: {icon: 'fa:refresh', role: f-btn-tonal, text: Regenerate}
+      type: Button
+    name: uplink_buttons_panel
+    properties: {spacing: small}
+    type: FlowPanel
+  - name: uplink_warn_text
+    properties: {role: f-small, spacing_above: small, text: 'Note: after regenerating, restart Forge (sudo systemctl restart forge) and update the key in every managed app that uses it.'}
+    type: Label
+  name: card_uplink
+  properties: {role: f-card}
+  type: ColumnPanel
+- components:
+  - name: heading_secret
+    properties: {role: f-h2, text: Admin secret}
+    type: Label
+  - name: secret_help_text
+    properties: {role: f-muted, text: Regenerating the admin secret signs out every session (including this one). The new secret is shown once — copy it before closing.}
+    type: Label
+  - event_bindings: {click: regen_secret_click}
+    name: regen_secret_button
+    properties: {icon: 'fa:lock', role: f-btn-danger, spacing_above: small, text: Regenerate admin secret}
+    type: Button
+  name: card_secret
+  properties: {role: f-card}
+  type: ColumnPanel
+container:
+  properties: {}
+  type: ColumnPanel
+is_package: true

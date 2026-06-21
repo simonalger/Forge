@@ -1,0 +1,45 @@
+components:
+- components:
+  - event_bindings: {change: table_change}
+    name: table_dropdown
+    properties: {role: f-input}
+    type: DropDown
+  - event_bindings: {click: refresh_click}
+    name: refresh_button
+    properties: {icon: 'fa:refresh', role: f-btn-icon, tooltip: Refresh}
+    type: Button
+  - event_bindings: {click: add_row_click}
+    name: add_row_button
+    properties: {icon: 'fa:plus', role: f-btn-tonal, text: Add row}
+    type: Button
+  name: controls_panel
+  properties: {spacing: medium}
+  type: FlowPanel
+- name: hint_text
+  properties: {role: f-small, text: Click a cell to edit — Enter saves; Esc or clicking away cancels.}
+  type: Label
+- name: status_text
+  properties: {role: f-muted, text: '', visible: false}
+  type: Label
+- name: grid_panel
+  properties: {spacing_above: small}
+  type: ColumnPanel
+- components:
+  - event_bindings: {click: prev_click}
+    name: prev_button
+    properties: {icon: 'fa:chevron-left', role: f-btn-icon}
+    type: Button
+  - name: page_text
+    properties: {role: f-muted, text: ''}
+    type: Label
+  - event_bindings: {click: next_click}
+    name: next_button
+    properties: {icon: 'fa:chevron-right', role: f-btn-icon}
+    type: Button
+  name: pager_panel
+  properties: {spacing: small, visible: false}
+  type: FlowPanel
+container:
+  properties: {}
+  type: ColumnPanel
+is_package: true

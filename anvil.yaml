@@ -1,0 +1,228 @@
+allow_embedding: false
+db_schema: null
+dependencies: []
+metadata: {description: Self-hosting management companion for Anvil App Server, title: Forge}
+name: Forge
+native_deps:
+  head_html: |
+    <script>try{if((localStorage.getItem('forge_theme')||'dark')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}</script>
+    <script src="_/theme/tailwind.js"></script>
+    <style type="text/tailwindcss">
+      /* ------------------------------------------------------------------
+         Forge design system: Anvil roles -> Tailwind via @apply.
+         Dark mode is class-based (html.dark) and on by default; the head
+         script above applies it before first paint.
+         ------------------------------------------------------------------ */
+      @custom-variant dark (&:where(.dark, .dark *));
+
+      /* Base scale: the rem-based sizing throughout reads small on laptops,
+         so bump the root size to comfortably "zoom in" the whole app. */
+      html { font-size: 18px; }
+
+      body { @apply bg-slate-50 text-slate-900 antialiased dark:text-slate-200; }
+      .dark body {
+        background-color: #020617;
+        background-image:
+          radial-gradient(1100px 500px at 15% -10%, rgba(249,115,22,.14), transparent 60%),
+          radial-gradient(900px 450px at 95% -5%, rgba(245,158,11,.08), transparent 55%);
+        background-attachment: fixed;
+      }
+
+      /* Typography roles */
+      .anvil-role-f-h1 { @apply block text-2xl font-semibold tracking-tight text-slate-900 mb-2 dark:text-white; }
+      .anvil-role-f-h2 { @apply block text-lg font-semibold text-slate-900 mb-1 dark:text-white; }
+      .anvil-role-f-h3 { @apply block text-xs font-semibold uppercase tracking-wider text-slate-400 mt-4 mb-1 dark:text-slate-500; }
+      .anvil-role-f-muted { @apply text-sm text-slate-500 dark:text-slate-400; }
+      .anvil-role-f-small { @apply text-xs text-slate-400 dark:text-slate-500; }
+      .anvil-role-f-danger-text { @apply text-sm text-red-600 dark:text-red-400; }
+      .anvil-role-f-bold { @apply text-sm font-semibold text-slate-900 dark:text-slate-100; }
+      .anvil-role-f-mono, .anvil-role-f-mono input, .anvil-role-f-mono textarea {
+        @apply font-mono text-[13px];
+      }
+
+      /* Cards */
+      .anvil-role-f-card {
+        @apply block bg-white rounded-2xl border border-slate-200 shadow-sm p-5 mb-4
+               dark:bg-slate-900/70 dark:border-white/10 dark:shadow-none dark:backdrop-blur;
+      }
+      .anvil-role-f-card-row {
+        @apply block bg-white rounded-xl border border-slate-200 shadow-sm px-4 py-3 mb-2
+               hover:border-amber-300 hover:shadow transition
+               dark:bg-slate-900/70 dark:border-white/10 dark:shadow-none
+               dark:hover:border-amber-400/40 dark:hover:bg-slate-900;
+      }
+
+      /* Buttons */
+      .anvil-role-f-btn-primary button, button.anvil-role-f-btn-primary {
+        @apply inline-flex items-center gap-2 rounded-lg border-0 bg-gradient-to-b from-amber-500 to-orange-600
+               px-4 py-2 text-sm font-medium text-white shadow-md shadow-orange-600/25
+               hover:from-amber-400 hover:to-orange-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300
+               disabled:opacity-40 disabled:grayscale disabled:pointer-events-none transition cursor-pointer;
+      }
+      .anvil-role-f-btn-tonal button, button.anvil-role-f-btn-tonal {
+        @apply inline-flex items-center gap-2 rounded-lg border-0 shadow-none bg-amber-50 px-4 py-2 text-sm font-medium text-amber-700
+               hover:bg-amber-100 focus:outline-none disabled:opacity-40 disabled:grayscale disabled:pointer-events-none transition cursor-pointer
+               dark:bg-amber-500/10 dark:text-amber-300 dark:hover:bg-amber-500/20;
+      }
+      .anvil-role-f-btn-text button, button.anvil-role-f-btn-text {
+        @apply inline-flex items-center gap-2 rounded-lg border-0 shadow-none bg-transparent px-3 py-2 text-sm font-medium text-amber-700
+               hover:bg-amber-50 focus:outline-none disabled:opacity-40 disabled:grayscale disabled:pointer-events-none transition cursor-pointer
+               dark:text-amber-300 dark:hover:bg-amber-500/10;
+      }
+      .anvil-role-f-btn-danger button, button.anvil-role-f-btn-danger {
+        @apply inline-flex items-center gap-2 rounded-lg border border-red-200 bg-white shadow-none px-4 py-2 text-sm font-medium text-red-600
+               hover:bg-red-50 focus:outline-none disabled:opacity-40 disabled:grayscale disabled:pointer-events-none transition cursor-pointer
+               dark:bg-transparent dark:border-red-500/30 dark:text-red-400 dark:hover:bg-red-500/10;
+      }
+      .anvil-role-f-btn-icon button, button.anvil-role-f-btn-icon {
+        @apply inline-flex items-center justify-center rounded-full border-0 shadow-none bg-transparent w-9 h-9 text-slate-500
+               hover:bg-slate-100 hover:text-slate-800 focus:outline-none disabled:opacity-40 transition cursor-pointer
+               dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-white;
+      }
+      .anvil-role-f-tab button {
+        @apply inline-flex rounded-lg border-0 shadow-none bg-transparent px-4 py-2 text-sm font-medium text-slate-500
+               hover:bg-slate-100 focus:outline-none transition cursor-pointer
+               dark:text-slate-400 dark:hover:bg-white/5 dark:hover:text-slate-200;
+      }
+      .anvil-role-f-tab-active button {
+        @apply bg-amber-50 text-amber-700 hover:bg-amber-100
+               dark:bg-amber-500/15 dark:text-amber-300 dark:hover:bg-amber-500/25;
+      }
+
+      /* Inputs */
+      .anvil-role-f-input input, .anvil-role-f-input textarea, .anvil-role-f-input select,
+      input.anvil-role-f-input, textarea.anvil-role-f-input, select.anvil-role-f-input {
+        @apply block w-full rounded-lg px-3 py-2 text-sm shadow-sm focus:ring-2 focus:outline-none mb-3;
+        background-color: #ffffff;
+        color: #0f172a;
+        border: 1px solid #cbd5e1;
+      }
+      .dark .anvil-role-f-input input, .dark .anvil-role-f-input textarea, .dark .anvil-role-f-input select,
+      .dark input.anvil-role-f-input, .dark textarea.anvil-role-f-input, .dark select.anvil-role-f-input {
+        background-color: #0f172a;
+        color: #e2e8f0;
+        border-color: rgba(255,255,255,.15);
+      }
+      .anvil-role-f-input select, select.anvil-role-f-input { @apply min-w-48 cursor-pointer; }
+      .anvil-role-f-field-label { @apply block text-xs font-medium text-slate-600 mb-1 dark:text-slate-400; }
+      input[type=checkbox] { @apply w-4 h-4 accent-amber-600 cursor-pointer dark:accent-amber-400; }
+
+      /* Status chips (with a little state dot) */
+      .anvil-role-f-chip-ok, .anvil-role-f-chip-bad, .anvil-role-f-chip-warn, .anvil-role-f-chip-muted {
+        @apply inline-flex items-center rounded-full px-3 py-0.5 text-xs font-medium border;
+      }
+      .anvil-role-f-chip-ok::before, .anvil-role-f-chip-bad::before,
+      .anvil-role-f-chip-warn::before, .anvil-role-f-chip-muted::before {
+        content: ''; @apply inline-block w-1.5 h-1.5 rounded-full mr-1.5;
+      }
+      .anvil-role-f-chip-ok   { @apply bg-green-50 text-green-700 border-green-200 dark:bg-green-500/10 dark:text-green-400 dark:border-green-500/25; }
+      .anvil-role-f-chip-ok::before { @apply bg-green-500 dark:bg-green-400; }
+      .anvil-role-f-chip-bad  { @apply bg-red-50 text-red-700 border-red-200 dark:bg-red-500/10 dark:text-red-400 dark:border-red-500/25; }
+      .anvil-role-f-chip-bad::before { @apply bg-red-500 dark:bg-red-400; }
+      .anvil-role-f-chip-warn { @apply bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/10 dark:text-amber-400 dark:border-amber-500/25; }
+      .anvil-role-f-chip-warn::before { @apply bg-amber-500 dark:bg-amber-400; }
+      .anvil-role-f-chip-muted{ @apply bg-slate-50 text-slate-500 border-slate-200 dark:bg-white/5 dark:text-slate-400 dark:border-white/10; }
+      .anvil-role-f-chip-muted::before { @apply bg-slate-400 dark:bg-slate-500; }
+
+      /* Log viewer (always dark, terminal-style). Explicit hex + !important so
+         it is never bg==text regardless of browser oklch support. */
+      .anvil-role-f-log textarea, textarea.anvil-role-f-log {
+        @apply w-full font-mono text-xs leading-relaxed rounded-xl p-4 whitespace-pre focus:outline-none;
+        background-color: #0b1220 !important;
+        color: #dbe4ee !important;
+        border: 1px solid #1e293b !important;
+      }
+
+      /* Sidebar navigation */
+      .anvil-role-f-nav, a.anvil-role-f-nav {
+        @apply flex items-center gap-3 rounded-lg px-4 py-2.5 my-0.5 text-sm font-medium text-slate-600
+               hover:bg-slate-100 hover:text-slate-900 no-underline transition cursor-pointer
+               focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300
+               dark:text-slate-400 dark:hover:bg-white/5 dark:hover:text-slate-100;
+      }
+      .anvil-role-f-nav-active, a.anvil-role-f-nav-active {
+        @apply bg-amber-50 text-amber-700 hover:bg-amber-100 hover:text-amber-700
+               dark:bg-amber-500/15 dark:text-amber-300 dark:hover:bg-amber-500/20 dark:hover:text-amber-200;
+      }
+
+      /* Login */
+      .anvil-role-f-login-card {
+        @apply block max-w-md mx-auto mt-[12vh] bg-white rounded-3xl border border-slate-200 shadow-lg p-8
+               dark:bg-slate-900/70 dark:border-white/10 dark:shadow-2xl dark:shadow-orange-950/40 dark:backdrop-blur-xl;
+      }
+
+      .anvil-role-f-page { @apply block max-w-5xl mx-auto pb-16; }
+      .anvil-role-f-link, a.anvil-role-f-link {
+        @apply text-amber-600 hover:text-amber-500 font-medium no-underline cursor-pointer
+               dark:text-amber-400 dark:hover:text-amber-300;
+      }
+
+      /* Anvil alert/confirm modals (preflight strips their chrome) */
+      .modal-content { @apply rounded-2xl border border-slate-200 bg-white shadow-2xl dark:bg-slate-900 dark:border-white/10; }
+      .modal-header { @apply px-6 pt-5 pb-2 text-lg font-semibold border-0 dark:text-white; }
+      .modal-body { @apply px-6 py-2 text-sm text-slate-700 dark:text-slate-300; }
+      .modal-footer { @apply px-6 pb-5 pt-3 border-0 flex justify-end gap-2; }
+      .modal-footer button {
+        @apply rounded-lg border-0 px-4 py-2 text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200
+               focus:outline-none transition cursor-pointer
+               dark:bg-white/10 dark:text-slate-200 dark:hover:bg-white/15;
+      }
+      .modal-footer button.btn-primary, .modal-footer button:last-child {
+        @apply bg-orange-600 text-white hover:bg-orange-500 dark:bg-orange-600 dark:hover:bg-orange-500;
+      }
+      .modal-backdrop { @apply bg-slate-900/40 dark:bg-black/60; }
+
+      /* Data grid */
+      .anvil-data-grid {
+        @apply bg-white rounded-xl border border-slate-200 shadow-sm text-sm overflow-hidden
+               dark:bg-slate-900/70 dark:border-white/10 dark:shadow-none;
+      }
+      .anvil-data-grid .anvil-data-grid-header {
+        @apply bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-500
+               dark:bg-white/5 dark:text-slate-400;
+      }
+      .anvil-data-grid .anvil-data-row-panel { @apply border-t border-slate-100 dark:border-white/5; }
+
+      /* Cap long data-table cell values: the text is truncated in Python and
+         this hard-clips the height as a safety net, so a big JSON/simpleObject
+         value can never blow up the row. Clips children regardless of nesting. */
+      .anvil-role-f-cell {
+        display: block; max-width: 340px; max-height: 3.4em;
+        overflow: hidden; line-height: 1.45; word-break: break-word;
+      }
+
+      /* Systematic legibility safety net: guarantee every text field is readable
+         in both themes, independent of Tailwind's oklch colors or Bootstrap's
+         form-control defaults. Role-specific rules above (higher specificity or
+         !important) still win where they set a deliberate look. */
+      input:not([type=checkbox]):not([type=radio]), textarea, select {
+        color: #0f172a; background-color: #ffffff;
+      }
+      .dark input:not([type=checkbox]):not([type=radio]), .dark textarea, .dark select {
+        color: #e2e8f0; background-color: #0f172a;
+      }
+
+      /* Notifications keep their runtime styling; just soften the corners */
+      .alert { @apply rounded-xl text-sm; }
+
+      /* Subtle dark scrollbars */
+      .dark ::-webkit-scrollbar { width: 10px; height: 10px; }
+      .dark ::-webkit-scrollbar-thumb { background: rgba(255,255,255,.15); border-radius: 8px; }
+      .dark ::-webkit-scrollbar-track { background: transparent; }
+    </style>
+package_name: Forge
+runtime_options:
+  client_version: '3'
+  server_persist: true
+  server_spec: {}
+  server_version: python3-sandbox
+  version: 2
+scheduled_tasks:
+- job_id: FORGESCHED01
+  task_name: forge_scheduled_task_runner
+  time_spec:
+    at: {}
+    every: minute
+    n: 1
+services: []
+startup: {module: Login, type: form}

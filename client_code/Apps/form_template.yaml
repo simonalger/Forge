@@ -1,0 +1,26 @@
+components:
+- components:
+  - name: heading_page
+    properties: {role: f-h1, text: Apps}
+    type: Label
+  - event_bindings: {click: add_button_click}
+    name: add_button
+    properties: {icon: 'fa:plus', role: f-btn-primary, text: Add App}
+    type: Button
+  name: header_panel
+  properties: {spacing: medium}
+  type: FlowPanel
+- name: status_text
+  properties: {role: f-muted, text: '', visible: false}
+  type: Label
+- event_bindings: {change: filter_box_change}
+  name: filter_box
+  properties: {placeholder: Filter apps…, role: f-input, visible: false}
+  type: TextBox
+- name: list_panel
+  properties: {}
+  type: ColumnPanel
+container:
+  properties: {}
+  type: ColumnPanel
+is_package: true

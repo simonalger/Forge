@@ -1,0 +1,30 @@
+components:
+- components:
+  - name: task_dropdown
+    properties: {include_placeholder: true, placeholder: pick a task, role: f-input}
+    type: DropDown
+  - event_bindings: {click: launch_click}
+    name: launch_button
+    properties: {icon: 'fa:play', role: f-btn-primary, text: Launch}
+    type: Button
+  - event_bindings: {click: refresh_click}
+    name: refresh_button
+    properties: {icon: 'fa:refresh', role: f-btn-icon, tooltip: Refresh}
+    type: Button
+  name: launch_panel
+  properties: {spacing: medium}
+  type: FlowPanel
+- name: status_text
+  properties: {role: f-muted, text: '', visible: false}
+  type: Label
+- name: list_panel
+  properties: {spacing_above: small}
+  type: ColumnPanel
+- event_bindings: {tick: refresh_timer_tick}
+  name: refresh_timer
+  properties: {interval: 5}
+  type: Timer
+container:
+  properties: {}
+  type: ColumnPanel
+is_package: true

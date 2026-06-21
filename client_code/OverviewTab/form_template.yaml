@@ -1,0 +1,20 @@
+components:
+- name: info_panel
+  properties: {}
+  type: ColumnPanel
+- name: actions_heading
+  properties: {role: f-h3, text: Actions}
+  type: Label
+- name: actions_panel
+  properties: {spacing: small}
+  type: FlowPanel
+- name: danger_heading
+  properties: {role: f-h3, text: Danger zone}
+  type: Label
+- name: danger_panel
+  properties: {spacing: small}
+  type: FlowPanel
+container:
+  properties: {}
+  type: ColumnPanel
+is_package: true

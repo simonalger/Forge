@@ -1,0 +1,28 @@
+components:
+- name: domain_label
+  properties: {role: f-field-label, text: Domain (e.g. myapp.example.com) — DNS must already point at this server}
+  type: Label
+- name: domain_box
+  properties: {placeholder: myapp.example.com, role: f-input}
+  type: TextBox
+- name: mode_label
+  properties: {role: f-field-label, text: What to deploy}
+  type: Label
+- event_bindings: {change: mode_change}
+  name: mode_dropdown
+  properties: {role: f-input}
+  type: DropDown
+- name: branch_label
+  properties: {role: f-field-label, text: Branch}
+  type: Label
+- event_bindings: {change: branch_change}
+  name: branch_dropdown
+  properties: {role: f-input}
+  type: DropDown
+- name: commit_dropdown
+  properties: {role: f-input, visible: false}
+  type: DropDown
+container:
+  properties: {}
+  type: ColumnPanel
+is_package: true

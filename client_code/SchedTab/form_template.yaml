@@ -1,0 +1,22 @@
+components:
+- components:
+  - event_bindings: {click: add_click}
+    name: add_button
+    properties: {icon: 'fa:plus', role: f-btn-primary, text: Add scheduled task}
+    type: Button
+  - name: info_text
+    properties: {role: f-muted, text: Forge checks every minute and launches due tasks via the app's Uplink. All times are UTC.}
+    type: Label
+  name: header_panel
+  properties: {spacing: medium}
+  type: FlowPanel
+- name: status_text
+  properties: {role: f-muted, text: '', visible: false}
+  type: Label
+- name: list_panel
+  properties: {spacing_above: small}
+  type: ColumnPanel
+container:
+  properties: {}
+  type: ColumnPanel
+is_package: true

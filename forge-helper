@@ -1,0 +1,79 @@
+#!/usr/bin/env bash
+#
+# forge-helper — the ONLY command Forge is granted passwordless sudo for.
+#
+# Forge runs unprivileged. Instead of granting it sudo on systemctl / nginx /
+# certbot / install / rm (each a general root primitive), it is granted sudo on
+# *this script only*. The script re-validates every input and hard-codes the
+# destination paths, so the grant cannot be turned into arbitrary root.
+#
+# Installed by install.sh as root-owned, mode 0755, at /usr/local/bin/forge-helper.
+# It must NOT be writable by the Forge user, or the protection is void.
+#
+set -euo pipefail
+
+UNIT_DIR=/etc/systemd/system
+NGINX_AVAIL=/etc/nginx/sites-available
+NGINX_ENABLED=/etc/nginx/sites-enabled
+
+die() { echo "forge-helper: $*" >&2; exit 2; }
+
+valid_name()   { [[ "$1" =~ ^[A-Za-z0-9_-]{1,64}$ ]] || die "invalid app name: $1"; }
+valid_domain() { [[ "$1" =~ ^[A-Za-z0-9.-]{4,253}$ && "$1" == *.* && "$1" != -* ]] || die "invalid domain: $1"; }
+valid_email()  { [[ "$1" =~ ^[^[:space:]@]+@[^[:space:]@]+\.[^[:space:]@]+$ ]] || die "invalid email: $1"; }
+
+# Own installed unit files as the invoking (Forge) user so Forge can still read
+# them back (state recovery), while keeping them non-world-readable.
+OWNER="${SUDO_USER:-root}"
+
+verb="${1:-}"; shift || true
+case "$verb" in
+  daemon-reload)
+    systemctl daemon-reload
+    ;;
+  service)
+    action="${1:-}"; name="${2:-}"
+    case "$action" in start|stop|restart|enable|disable) ;; *) die "bad service action: $action";; esac
+    valid_name "$name"
+    systemctl "$action" "anvil-${name}.service"
+    ;;
+  install-unit)
+    name="${1:-}"; valid_name "$name"
+    tmp="$(mktemp)"; trap 'rm -f "$tmp"' EXIT
+    cat > "$tmp"                       # unit content arrives on stdin
+    install -o "$OWNER" -m 600 "$tmp" "$UNIT_DIR/anvil-${name}.service"
+    systemctl daemon-reload
+    ;;
+  remove-unit)
+    name="${1:-}"; valid_name "$name"
+    rm -f "$UNIT_DIR/anvil-${name}.service"
+    systemctl daemon-reload
+    ;;
+  install-nginx)
+    domain="${1:-}"; valid_domain "$domain"
+    tmp="$(mktemp)"; trap 'rm -f "$tmp"' EXIT
+    cat > "$tmp"                       # nginx config arrives on stdin
+    install -m 644 "$tmp" "$NGINX_AVAIL/anvil-${domain}.conf"
+    ln -sf "$NGINX_AVAIL/anvil-${domain}.conf" "$NGINX_ENABLED/anvil-${domain}.conf"
+    nginx -t
+    systemctl reload nginx
+    ;;
+  remove-nginx)
+    domain="${1:-}"; valid_domain "$domain"
+    rm -f "$NGINX_ENABLED/anvil-${domain}.conf" "$NGINX_AVAIL/anvil-${domain}.conf"
+    nginx -t
+    systemctl reload nginx
+    ;;
+  nginx-reload)
+    nginx -t
+    systemctl reload nginx
+    ;;
+  certbot)
+    domain="${1:-}"; email="${2:-}"
+    valid_domain "$domain"; valid_email "$email"
+    certbot --nginx -d "$domain" --non-interactive --agree-tos --no-eff-email -m "$email" --redirect
+    ;;
+  *)
+    die "unknown verb: ${verb:-(none)}"
+    ;;
+esac

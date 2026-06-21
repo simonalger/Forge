@@ -1,0 +1,25 @@
+components:
+- event_bindings: {click: back_click}
+  name: back_link
+  properties: {role: f-link, text: ← All apps}
+  type: Link
+- components:
+  - name: heading_name
+    properties: {role: f-h1, text: ''}
+    type: Label
+  - name: chip_panel
+    properties: {spacing: small}
+    type: FlowPanel
+  name: header_panel
+  properties: {spacing: medium}
+  type: FlowPanel
+- name: tab_bar
+  properties: {spacing: none, spacing_above: small, spacing_below: small}
+  type: FlowPanel
+- name: tab_content
+  properties: {}
+  type: ColumnPanel
+container:
+  properties: {}
+  type: ColumnPanel
+is_package: true

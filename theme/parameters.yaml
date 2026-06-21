@@ -1,0 +1,67 @@
+color_scheme:
+  colors:
+  - {color: '#ea580c', name: Primary}
+  - {color: '#f8fafc', name: Background}
+  - {color: '#0f172a', name: On Background}
+  - {color: '#dc2626', name: Error}
+roles:
+- components: [Label]
+  name: f-h1
+- components: [Label]
+  name: f-h2
+- components: [Label]
+  name: f-h3
+- components: [Label]
+  name: f-muted
+- components: [Label]
+  name: f-small
+- components: [Label]
+  name: f-danger-text
+- components: [Label]
+  name: f-bold
+- components: [Label, TextBox, TextArea]
+  name: f-mono
+- components: [ColumnPanel]
+  name: f-card
+- components: [ColumnPanel]
+  name: f-card-row
+- components: [Button]
+  name: f-btn-primary
+- components: [Button]
+  name: f-btn-tonal
+- components: [Button]
+  name: f-btn-text
+- components: [Button]
+  name: f-btn-danger
+- components: [Button]
+  name: f-btn-icon
+- components: [Button]
+  name: f-tab
+- components: [Button]
+  name: f-tab-active
+- components: [TextBox, TextArea, DropDown]
+  name: f-input
+- components: [Label]
+  name: f-field-label
+- components: [Label]
+  name: f-chip-ok
+- components: [Label]
+  name: f-chip-bad
+- components: [Label]
+  name: f-chip-warn
+- components: [Label]
+  name: f-chip-muted
+- components: [TextArea]
+  name: f-log
+- components: [Link]
+  name: f-nav
+- components: [Link]
+  name: f-nav-active
+- components: [ColumnPanel]
+  name: f-login-card
+- components: [ColumnPanel]
+  name: f-page
+- components: [Link]
+  name: f-link
+- components: [Label, Link]
+  name: f-cell

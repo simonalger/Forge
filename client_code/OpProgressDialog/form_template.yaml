@@ -1,0 +1,22 @@
+components:
+- name: heading_label
+  properties: {role: f-h2, text: Working...}
+  type: Label
+- name: log_area
+  properties: {enabled: false, height: 220, role: f-log, spacing_above: small}
+  type: TextArea
+- name: status_panel
+  properties: {spacing: small}
+  type: FlowPanel
+- event_bindings: {click: close_click}
+  name: close_button
+  properties: {align: right, enabled: false, role: f-btn-primary, text: Close}
+  type: Button
+- event_bindings: {tick: poll_timer_tick}
+  name: poll_timer
+  properties: {interval: 1.5}
+  type: Timer
+container:
+  properties: {}
+  type: ColumnPanel
+is_package: true

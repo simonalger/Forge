@@ -1,0 +1,39 @@
+components:
+- name: task_label
+  properties: {role: f-field-label, text: Background task}
+  type: Label
+- name: task_dropdown
+  properties: {role: f-input}
+  type: DropDown
+- name: type_label
+  properties: {role: f-field-label, text: Repeat}
+  type: Label
+- event_bindings: {change: type_change}
+  name: type_dropdown
+  properties: {role: f-input}
+  type: DropDown
+- name: interval_label
+  properties: {role: f-field-label, text: Every N}
+  type: Label
+- name: interval_box
+  properties: {role: f-input, text: '1'}
+  type: TextBox
+- name: dow_label
+  properties: {role: f-field-label, text: Day of week, visible: false}
+  type: Label
+- name: dow_dropdown
+  properties: {role: f-input, visible: false}
+  type: DropDown
+- name: time_label
+  properties: {role: f-field-label, text: 'Time of day (HH:MM UTC)', visible: false}
+  type: Label
+- name: time_box
+  properties: {role: f-input, visible: false}
+  type: TextBox
+- name: enabled_box
+  properties: {checked: true, text: Enabled}
+  type: CheckBox
+container:
+  properties: {}
+  type: ColumnPanel
+is_package: true

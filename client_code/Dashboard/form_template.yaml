@@ -1,0 +1,18 @@
+components:
+- name: heading_page
+  properties: {role: f-h1, text: Dashboard}
+  type: Label
+- name: status_text
+  properties: {role: f-muted, text: '', visible: false}
+  type: Label
+- name: cards_panel
+  properties: {}
+  type: ColumnPanel
+- event_bindings: {tick: refresh_timer_tick}
+  name: refresh_timer
+  properties: {interval: 10}
+  type: Timer
+container:
+  properties: {}
+  type: ColumnPanel
+is_package: true
