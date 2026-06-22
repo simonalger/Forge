@@ -2,6 +2,10 @@
 
 **A management console for self-hosted Anvil apps.**
 
+[![License: Unlicense](https://img.shields.io/badge/license-Unlicense-brightgreen.svg)](LICENSE)
+[![runs on Anvil App Server](https://img.shields.io/badge/runs%20on-Anvil%20App%20Server-ea580c.svg)](https://github.com/anvil-works/anvil-runtime)
+![Python 3.10+](https://img.shields.io/badge/python-3.10+-3776ab.svg)
+
 [Anvil](https://anvil.works) apps can be hosted on your own server using the
 open-source [Anvil App Server](https://github.com/anvil-works/anvil-runtime).
 That works well — but you lose the management tooling that comes with Anvil's
