@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="Forge — a management console for self-hosted Anvil apps">
+  <defs>
+    <linearGradient id="amber" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#ea580c"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="22%" cy="0%" r="75%">
+      <stop offset="0" stop-color="#f97316" stop-opacity="0.28"/>
+      <stop offset="0.6" stop-color="#f97316" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="92%" cy="4%" r="60%">
+      <stop offset="0" stop-color="#f59e0b" stop-opacity="0.14"/>
+      <stop offset="0.6" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1280" height="640" fill="#020617"/>
+  <rect width="1280" height="640" fill="url(#glow1)"/>
+  <rect width="1280" height="640" fill="url(#glow2)"/>
+
+  <!-- anvil -->
+  <g transform="translate(549,92) scale(2.6)">
+    <path fill="url(#amber)" d="M -18,14 L 6,2 L 88,2 L 88,24 L 58,24 L 58,40 L 84,66 L 12,66 L 38,40 L 38,24 L 6,24 Z"/>
+  </g>
+
+  <!-- wordmark + text (centered) -->
+  <text x="640" y="400" text-anchor="middle" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="128" font-weight="800" letter-spacing="4" fill="url(#amber)">FORGE</text>
+  <text x="640" y="452" text-anchor="middle" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="22" font-weight="600" letter-spacing="10" fill="#64748b">SELF-HOSTED ANVIL</text>
+  <text x="640" y="530" text-anchor="middle" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="30" font-weight="400" fill="#94a3b8">A management console for self-hosted Anvil apps</text>
+  <text x="640" y="592" text-anchor="middle" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-size="22" font-weight="500" letter-spacing="1" fill="#475569">github.com/simonalger/Forge</text>
+</svg>
