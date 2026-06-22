@@ -1,10 +1,14 @@
-# Forge
+<p align="center">
+  <img src="assets/forge-logo.svg" alt="Forge" width="430">
+</p>
 
-**A management console for self-hosted Anvil apps.**
+<p align="center"><strong>A management console for self-hosted Anvil apps.</strong></p>
 
-[![License: Unlicense](https://img.shields.io/badge/license-Unlicense-brightgreen.svg)](LICENSE)
-[![runs on Anvil App Server](https://img.shields.io/badge/runs%20on-Anvil%20App%20Server-ea580c.svg)](https://github.com/anvil-works/anvil-runtime)
-![Python 3.10+](https://img.shields.io/badge/python-3.10+-3776ab.svg)
+<p align="center">
+  <a href="LICENSE"><img alt="License: Unlicense" src="https://img.shields.io/badge/license-Unlicense-brightgreen.svg"></a>
+  <a href="https://github.com/anvil-works/anvil-runtime"><img alt="runs on Anvil App Server" src="https://img.shields.io/badge/runs%20on-Anvil%20App%20Server-ea580c.svg"></a>
+  <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10+-3776ab.svg">
+</p>
 
 [Anvil](https://anvil.works) apps can be hosted on your own server using the
 open-source [Anvil App Server](https://github.com/anvil-works/anvil-runtime).
