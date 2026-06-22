@@ -104,6 +104,13 @@ sleep 2
 
 # --- install -------------------------------------------------------------------
 say "[1/6] Installing system packages (Java 21, nginx, certbot, git)"
+# This folds in everything a blank Ubuntu box needs, including Anvil's own
+# manual prerequisites (apt update, a JVM, python3-venv). We use Java 21 —
+# current anvil-app-server requires it; Anvil's older docs say openjdk-8.
+# Note: we deliberately do NOT enable unprivileged binding to port 443
+# (net.ipv4.ip_unprivileged_port_start). Forge runs each app on a high
+# localhost port with nginx terminating TLS on 443, so nothing needs to bind
+# a privileged port directly — that Anvil step doesn't apply to this setup.
 sudo apt-get update -y
 sudo DEBIAN_FRONTEND=noninteractive apt-get install -y \
   openjdk-21-jre-headless nginx certbot python3-certbot-nginx python3-venv git openssl curl
