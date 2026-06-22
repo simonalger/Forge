@@ -52,56 +52,27 @@ Log in once and your session lasts a week.
 
 ## Prerequisites
 
-An Ubuntu server (other distros work with adjusted paths) with:
+Everything Forge needs at runtime — Java, nginx, certbot, the Python environment
+and the `anvil-app-server` / `anvil-uplink` packages — is installed for you by
+`install.sh`. What you need to have in place **before** running it:
 
-- **Python 3.10+** and a virtualenv containing `anvil-app-server` and
-  `anvil-uplink`:
+- **A fresh Ubuntu/Debian cloud server** (e.g. an AWS Lightsail instance) with
+  **2 GB+ RAM** and a **sudo-capable non-root user** — Lightsail's default
+  `ubuntu` user (SSH-key login, passwordless sudo) is exactly this.
+- **A domain name** with a **DNS A-record pointing at the server's public IP**.
+  The installer checks this and warns before it requests a certificate.
+- **Ports 80 and 443 open** in your cloud firewall (in Lightsail: the instance's
+  *Networking* tab). Nothing else needs exposing — each app listens only on
+  `127.0.0.1`, with nginx in front.
+- **`git`**, to clone this repo — preinstalled on virtually all cloud images.
 
-  ```bash
-  python3 -m venv ~/env
-  ~/env/bin/pip install anvil-app-server anvil-uplink
-  ```
+> Other distros work too, with adjusted package names and paths; the automated
+> installer targets Debian/Ubuntu (`apt`).
 
-- **Java 21+** (the App Server needs it): `sudo apt install openjdk-21-jre-headless`
-- **nginx**: `sudo apt install nginx`
-- **certbot** with the nginx plugin: `sudo apt install certbot python3-certbot-nginx`
-- **git** and **openssh-client** (almost certainly already installed)
-
-These instructions assume the `ubuntu` user with the virtualenv at
-`/home/ubuntu/env`. If your setup differs, adjust the paths (and the
-"anvil-app-server command" setting inside Forge).
-
-### Firewall
-
-Open ports **80** and **443** (HTTP/HTTPS). Nothing else needs to be exposed —
-each app listens only on `127.0.0.1`, with nginx in front.
-
-### How Forge gets root-level actions done (the helper script)
-
-Forge runs as an ordinary unprivileged user. The privileged actions it needs
-(managing `anvil-*` systemd units, nginx vhosts and certificates) are funnelled
-through **one root-owned script, `forge-helper`**, and Forge is granted
-passwordless `sudo` on *that script only* — not on `systemctl`/`nginx`/`certbot`
-directly. The helper re-validates every argument and hard-codes the destination
-paths, so the grant can't be turned into general root access.
-
-`install.sh` sets this up for you: it installs `/usr/local/bin/forge-helper`
-(root-owned, `0755`) and writes `/etc/sudoers.d/forge` containing exactly:
-
-```
-ubuntu ALL=(root) NOPASSWD: /usr/local/bin/forge-helper
-```
-
-That single, auditable entry is the entire privileged surface. (If you upgrade
-Forge later, re-copy the helper — see [Upgrading](#upgrading).)
-
-### Journal access
-
-The log viewer reads `journalctl` without sudo. Give your user access once:
-
-```bash
-sudo usermod -aG systemd-journal ubuntu   # then log out and back in
-```
+Everything else — the system packages, the narrow `sudo` helper Forge uses for
+privileged actions, and journal access for the log viewer — is configured
+automatically during installation. See [Security model](#security-model) for how
+that `sudo` grant is locked down to a single script.
 
 ---
 
@@ -275,8 +246,13 @@ own vhost/cert, while leaving the apps it manages (and `forge-config/`) in place
   restarting Forge. Failed logins are logged and rate-limited.
 - **Sessions** are 7-day random tokens in Forge's own store, validated
   server-side on every call.
-- **Privileged actions go through one root helper** (`forge-helper`); Forge has
-  passwordless sudo on that script only, not on `systemctl`/`nginx`/`certbot`.
+- **Privileged actions go through one root-owned helper** (`/usr/local/bin/forge-helper`).
+  Forge is granted passwordless `sudo` on *that script only* — not on
+  `systemctl`/`nginx`/`certbot` — via a single auditable line
+  (`<user> ALL=(root) NOPASSWD: /usr/local/bin/forge-helper`). The helper
+  re-validates every argument and hard-codes its destination paths, so the grant
+  can't be widened into general root access. (After upgrading Forge, re-copy the
+  helper — see [Upgrading](#upgrading).)
 - All subprocess invocations use list form with validated inputs (app names
   `[A-Za-z0-9_-]`, domain validation, git ref validation); SSH keys touch
   disk only as 0600 temp files that are deleted immediately after use.
