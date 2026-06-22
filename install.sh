@@ -68,9 +68,17 @@ EMAIL_RE='^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$'
 [ -f "$FORGE_DIR/run-forge.sh" ] && [ -f "$FORGE_DIR/forge-helper" ] || die "Run this from inside the cloned Forge directory."
 ok "arguments look good ($FORGE_DOMAIN, $ADMIN_EMAIL)"
 
-# sudo works?
-sudo -v 2>/dev/null || die "This needs passwordless or interactive sudo for $RUN_USER."
-ok "sudo available"
+# sudo works? Prefer passwordless (the Lightsail/EC2 default, where the user
+# logs in by SSH key and has no password at all). Only fall back to an
+# interactive prompt if the box genuinely requires a sudo password — never hang
+# silently on `sudo -v`, which can prompt even when real commands wouldn't.
+if sudo -n true 2>/dev/null; then
+  ok "sudo available (passwordless)"
+else
+  warn "sudo on this box wants a password — you'll be asked once (Ctrl-C to abort)."
+  sudo -v || die "Couldn't get sudo for $RUN_USER. On a default Lightsail box sudo is passwordless; if yours isn't, make sure $RUN_USER can run sudo."
+  ok "sudo available"
+fi
 
 # RAM (each app is a JVM + Postgres; <~2 GB will struggle)
 MEM_MB="$(free -m 2>/dev/null | awk '/^Mem:/{print $2}')"
