@@ -9,6 +9,8 @@ class Dashboard(DashboardTemplate):
         super().__init__(**properties)
         self._loading = False
         self._fail_count = 0
+        from ..Load import Load
+        self.load_panel.add_component(Load())  # live server-load gauges + charts
         self.refresh()
 
     def refresh_timer_tick(self, **event_args):
@@ -31,13 +33,14 @@ class Dashboard(DashboardTemplate):
         finally:
             self._loading = False
         self._fail_count = 0
+        self.status_text.visible = False
         self.cards_panel.clear()
         if not apps:
-            self.status_text.text = ("No apps yet. Head to Apps → Add App to clone "
-                                     "your first app from Anvil.")
-            self.status_text.visible = True
+            self.cards_panel.add_component(Label(
+                text=("No apps yet. Head to Apps → Add App to clone your first "
+                      "app from Anvil."),
+                role='f-muted'))
             return
-        self.status_text.visible = False
         for app in apps:
             self.cards_panel.add_component(self._make_card(app))
 

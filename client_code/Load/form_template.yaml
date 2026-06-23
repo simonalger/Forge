@@ -1,0 +1,16 @@
+components:
+- name: canvas
+  properties: {}
+  type: ColumnPanel
+- event_bindings: {tick: live_tick}
+  name: live_timer
+  properties: {interval: 5}
+  type: Timer
+- event_bindings: {tick: history_tick}
+  name: history_timer
+  properties: {interval: 60}
+  type: Timer
+container:
+  properties: {}
+  type: ColumnPanel
+is_package: true

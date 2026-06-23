@@ -5,6 +5,15 @@ components:
 - name: status_text
   properties: {role: f-muted, text: '', visible: false}
   type: Label
+- name: load_heading
+  properties: {role: f-h3, text: Server load}
+  type: Label
+- name: load_panel
+  properties: {}
+  type: ColumnPanel
+- name: apps_heading
+  properties: {role: f-h3, text: Apps}
+  type: Label
 - name: cards_panel
   properties: {}
   type: ColumnPanel

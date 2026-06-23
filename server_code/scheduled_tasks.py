@@ -193,6 +193,11 @@ def forge_scheduled_task_runner():
                 task['schedule_type'], task['schedule_interval'],
                 task['day_of_week'], task['time_of_day'], after=now, base=base).isoformat())
     try:
+        from . import metrics
+        metrics.sample()
+    except Exception as e:
+        print(f"Forge: load sampling failed: {e}")
+    try:
         _ops.cleanup_old_ops()
     except Exception:
         pass

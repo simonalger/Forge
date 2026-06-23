@@ -18,7 +18,7 @@ import tempfile
 
 from . import _config
 
-STORES = ('settings', 'sessions', 'apps', 'scheduled_tasks', 'ops')
+STORES = ('settings', 'sessions', 'apps', 'scheduled_tasks', 'ops', 'metrics')
 
 
 def _path(store):
